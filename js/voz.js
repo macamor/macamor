@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
       current++;
 
       if (!stopped && !paused) {
-        timer = setTimeout(speakNext, 250);
+        timer = setTimeout(speakNext, 100);
       }
     };
 
