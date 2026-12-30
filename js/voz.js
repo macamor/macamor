@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const readButton = document.getElementById("voice-read");
   const pauseButton = document.getElementById("voice-pause");
@@ -7,8 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!("speechSynthesis" in window)) {
     status.textContent = "Tu navegador no admite la lectura automática.";
     readButton.disabled = true;
-    pauseButton.disabled = true;
-    stopButton.disabled = true;
     return;
   }
 
@@ -18,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let current = 0;
   let paused = false;
   let stopped = false;
+  let timer = null;
 
   function selectVoice() {
     const voices = synth.getVoices();
@@ -35,28 +35,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const copy = document.getElementById("contenido").cloneNode(true);
 
     copy.querySelector(".voice-access")?.remove();
-
-    copy.querySelectorAll("script, style, audio, button").forEach(el => {
-      el.remove();
-    });
+    copy.querySelectorAll("script, style, audio, button").forEach(el => el.remove());
 
     const text = copy.innerText.replace(/\s+/g, " ").trim();
 
-    return text
-      .split(/(?<=[.!?])\s+/)
-      .reduce((parts, sentence) => {
-        if (!sentence.trim()) return parts;
+    // Bloques más largos para reducir interrupciones.
+    const sentences = text.split(/(?<=[.!?])\s+/);
+    const blocks = [];
+    let block = "";
 
-        const last = parts[parts.length - 1];
+    sentences.forEach(sentence => {
+      if (!sentence.trim()) return;
 
-        if (last && (last + " " + sentence).length < 220) {
-          parts[parts.length - 1] += " " + sentence;
-        } else {
-          parts.push(sentence);
-        }
+      if ((block + " " + sentence).length > 650 && block) {
+        blocks.push(block.trim());
+        block = sentence;
+      } else {
+        block += (block ? " " : "") + sentence;
+      }
+    });
 
-        return parts;
-      }, []);
+    if (block.trim()) blocks.push(block.trim());
+
+    return blocks;
   }
 
   function speakNext() {
@@ -78,13 +79,16 @@ document.addEventListener("DOMContentLoaded", () => {
       speech.lang = "es-AR";
     }
 
-    speech.rate = 0.90;
-    speech.pitch = 1.12;
+    speech.rate = 0.95;
+    speech.pitch = 1.08;
     speech.volume = 1;
 
     speech.onend = () => {
       current++;
-      speakNext();
+
+      if (!stopped && !paused) {
+        timer = setTimeout(speakNext, 100);
+      }
     };
 
     speech.onerror = () => {
@@ -98,6 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   readButton.addEventListener("click", () => {
+    clearTimeout(timer);
     synth.cancel();
 
     fragments = prepareText();
@@ -115,6 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (synth.speaking && !synth.paused) {
       paused = true;
       synth.pause();
+      clearTimeout(timer);
       status.textContent = "Lectura pausada.";
     } else if (synth.paused) {
       paused = false;
@@ -126,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
   stopButton.addEventListener("click", () => {
     stopped = true;
     paused = false;
+    clearTimeout(timer);
     synth.cancel();
     current = 0;
     readButton.disabled = false;
