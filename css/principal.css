@@ -28,3 +28,41 @@
 .copy-payment:hover{background:white;color:var(--pink)}
 .payment-holder{display:flex;flex-direction:column;gap:3px;padding-top:12px}
 @media(max-width:700px){.payment-row{grid-template-columns:46px 1fr}.payment-row strong{font-size:12px}.copy-payment{grid-column:2;justify-self:start}}
+/* Accesibilidad por voz */
+.voice-access {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: #f8eee8;
+  border: 1px solid #e8d6cb;
+  border-radius: 14px;
+}
+
+.voice-access strong {
+  color: #542f28;
+}
+
+.voice-access button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #c1272d;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+.voice-access button:focus-visible {
+  outline: 3px solid #542f28;
+  outline-offset: 3px;
+}
+
+.voice-access p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
+}
