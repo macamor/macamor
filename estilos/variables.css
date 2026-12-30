@@ -1,0 +1,8 @@
+:root{
+  --cream:#FFFCF5;--cream-deep:#F7F0E7;--pink:#C1272D;--pink-light:#F8E9E6;
+  --pink-dark:#A91F25;--chocolate:#342B28;--brown:#62514C;--sage:#A5A18F;
+  --white:#FFFFFF;--text:#403633;--muted:#81736E;--line:#EDE3DA;
+  --shadow:0 14px 38px rgba(65,37,33,.07);--radius:18px;--max:1160px;
+  --font:"Avenir Next",Avenir,"Segoe UI",sans-serif;
+  --script:"Pacifico","Brush Script MT","Segoe Script",cursive;
+}

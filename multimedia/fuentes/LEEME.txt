@@ -1,0 +1,1 @@
+La tipografía Pacifico se carga desde Google Fonts en index.html y se utiliza mediante la variable --script en estilos/variables.css. No hace falta colocar archivos de fuente en esta carpeta. Licencia: SIL Open Font License 1.1; permite uso comercial.

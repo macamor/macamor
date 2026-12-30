@@ -1,0 +1,4 @@
+/* Keramique Script: habilitar solo tras adquirir licencia comercial.
+@font-face{font-family:"Keramique Script";src:url("../multimedia/fuentes/KeramiqueScript.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+*/
+.leaflet-container{font-family:var(--font)}.leaflet-popup-content-wrapper{border-radius:10px}.leaflet-popup-content{font-size:12px;line-height:1.5}.leaflet-control-attribution{font-size:9px!important}.is-hidden{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
