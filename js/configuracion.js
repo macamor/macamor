@@ -8,5 +8,5 @@ window.MACAMOR_CONFIG = {
   WHATSAPP_NUMBER: "5492984317217",
   CURRENCY: "ARS",
   LOCALE: "es-AR",
-  MAP: { lat: -39.279727, lng: -65.658964, zoom: 16 }
+  MAP: { lat: -39.2801329, lng: -65.6583138, zoom: 16 }
 };
