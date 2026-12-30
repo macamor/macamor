@@ -63,6 +63,16 @@
   </header>
 
   <main id="contenido">
+<div class="voice-access" aria-label="Opciones de accesibilidad">
+  <strong>¿Preferís escuchar la página?</strong>
+  <button id="voice-read" type="button">▶ Escuchar</button>
+  <button id="voice-pause" type="button">⏸ Pausar</button>
+  <button id="voice-stop" type="button">■ Detener</button>
+  <p id="voice-status" role="status" aria-live="polite">
+    Podés escuchar el contenido de esta página.
+  </p>
+</div>
+    
     <section class="hero section" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -217,5 +227,6 @@
   <script src="js/pedidos.js" defer></script>
   <script src="js/whatsapp.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/voz.js" defer></script>
 </body>
 </html>
