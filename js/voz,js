@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const readButton = document.getElementById("voice-read");
   const pauseButton = document.getElementById("voice-pause");
