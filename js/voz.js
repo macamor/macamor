@@ -21,42 +21,35 @@ document.addEventListener("DOMContentLoaded", () => {
   let stopped = false;
   let timer = null;
 
-  const presentation = [
-    {
-      title: "Presentación de Valentina y MACAMOR",
-      text: `Hola, soy Valentina. Un emprendimiento también cuenta una historia.
+  const presentation = `
+    Hola, soy Valentina. Un emprendimiento también cuenta una historia.
 
-      Soy Valentina Liendaf, vivo en Choele Choel y MACAMOR es una parte muy especial de mi camino. Llevo adelante este emprendimiento con la misma dedicación con la que acompaño mis estudios docentes.
+    Soy Valentina Liendaf, vivo en Choele Choel y MACAMOR es una parte muy especial de mi camino. Llevo adelante este emprendimiento con la misma dedicación con la que acompaño mis estudios docentes.
 
-      Admiro profundamente a quienes luchan por sus sueños. Me gusta ir al gimnasio y caminar por la naturaleza, porque disfruto de los desafíos, del movimiento y de ponerle entusiasmo a lo que hago.
+    Admiro profundamente a quienes luchan por sus sueños. Me gusta ir al gimnasio y caminar por la naturaleza, porque disfruto de los desafíos, del movimiento y de ponerle entusiasmo a lo que hago.
 
-      Pero cuando preparo algo rico, toda mi atención está ahí. Pongo el cien por ciento de mi compromiso en cada elaboración. Quiero que quien elija mis productos se lleve mucho más que algo dulce: un poquito de quién soy, de mis ganas y de mi manera de hacer las cosas.
+    Pero cuando preparo algo rico, toda mi atención está ahí. Pongo el cien por ciento de mi compromiso en cada elaboración. Quiero que quien elija mis productos se lleve mucho más que algo dulce: un poquito de quién soy, de mis ganas y de mi manera de hacer las cosas.
 
-      A veces, cada preparación también lleva un pequeño dibujo hecho a mano: un detalle sencillo y personal que forma parte de mi manera de crear.
+    A veces, cada preparación también lleva un pequeño dibujo hecho a mano: un detalle sencillo y personal que forma parte de mi manera de crear.
 
-      Con cariño, Valentina.`
-    },
-    {
-      title: "Presentación de los productos",
-      text: `En MACAMOR vas a encontrar budines, pan dulce, sándwiches de miga, torres de fiambre y combos.
+    Con cariño, Valentina.
 
-      Todos nuestros productos están elaborados artesanalmente, con dedicación y cuidado en cada detalle.
+    En MACAMOR vas a encontrar budines, pan dulce, sándwiches de miga, torres de fiambre y combos.
 
-      Podés recorrer el catálogo, conocer las opciones disponibles y elegir lo que quieras comprar.`
-    },
-    {
-      title: "Cómo hacer un pedido",
-      text: `Para hacer tu pedido, elegí los productos que te interesan e indicá las cantidades que querés.
+    Todos nuestros productos están elaborados artesanalmente, con dedicación y cuidado en cada detalle.
 
-      Algunos productos tienen opciones de sabores o variedades para seleccionar. La página te va a indicar cómo elegirlas.
+    Podés recorrer el catálogo, conocer las opciones disponibles y elegir lo que quieras comprar.
 
-      Cuando termines, vas a poder revisar tu pedido y conocer el importe estimado.
+    Para hacer tu pedido, elegí los productos que te interesan e indicá las cantidades que querés.
 
-      Después, elegí si preferís retirar tu pedido con coordinación previa o recibirlo en tu domicilio, en Choele Choel o Luis Beltrán.
+    Algunos productos tienen opciones de sabores o variedades para seleccionar. La página te va a indicar cómo elegirlas.
 
-      Por último, completá tu nombre y enviá el pedido por WhatsApp. Valentina se pondrá en contacto con vos para confirmar los detalles.`
-    }
-  ];
+    Cuando termines, vas a poder revisar tu pedido y conocer el importe estimado.
+
+    Después, elegí si preferís retirar tu pedido con coordinación previa o recibirlo en tu domicilio, en Choele Choel o Luis Beltrán.
+
+    Por último, completá tu nombre y enviá el pedido por WhatsApp. Valentina se pondrá en contacto con vos para confirmar los detalles.
+  `;
 
   function selectVoice() {
     const voices = synth.getVoices();
@@ -71,31 +64,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function prepareText() {
-    fragments = [];
+    const sentences = presentation
+      .replace(/\s+/g, " ")
+      .trim()
+      .split(/(?<=[.!?])\s+/);
 
-    presentation.forEach(section => {
-      const sentences = section.text
-        .replace(/\s+/g, " ")
-        .trim()
-        .split(/(?<=[.!?])\s+/);
+    const blocks = [];
+    let block = "";
 
-      let block = "";
+    sentences.forEach(sentence => {
+      if (!sentence.trim()) return;
 
-      sentences.forEach(sentence => {
-        if (!sentence.trim()) return;
-
-        if ((block + " " + sentence).length > 650 && block) {
-          fragments.push(block.trim());
-          block = sentence;
-        } else {
-          block += (block ? " " : "") + sentence;
-        }
-      });
-
-      if (block.trim()) {
-        fragments.push(block.trim());
+      if ((block + " " + sentence).length > 650 && block) {
+        blocks.push(block.trim());
+        block = sentence;
+      } else {
+        block += (block ? " " : "") + sentence;
       }
     });
+
+    if (block.trim()) blocks.push(block.trim());
+
+    return blocks;
   }
 
   function speakNext() {
@@ -124,13 +114,8 @@ document.addEventListener("DOMContentLoaded", () => {
     speech.onend = () => {
       current++;
 
-      if (current === 1) {
-        status.textContent = "Presentación de Valentina...";
-      }
-
       if (!stopped && !paused) {
-        const pause = current === 1 || current === 2 ? 700 : 100;
-        timer = setTimeout(speakNext, pause);
+        timer = setTimeout(speakNext, 100);
       }
     };
 
@@ -148,8 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(timer);
     synth.cancel();
 
-    prepareText();
-
+    fragments = prepareText();
     current = 0;
     paused = false;
     stopped = false;
@@ -176,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
   stopButton.addEventListener("click", () => {
     stopped = true;
     paused = false;
-
     clearTimeout(timer);
     synth.cancel();
 
