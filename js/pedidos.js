@@ -20,8 +20,12 @@ window.MACAMOR_PEDIDOS = {
         while (current.selecciones.length < newQuantity) {
           current.selecciones.push("");
         }
+
         current.selecciones.length = newQuantity;
       }
+
+      // En hasta_limite, las variedades elegidas se conservan.
+      // El límite efectivo se recalcula según la cantidad.
     } else if (quantity > 0) {
       const item = {
         ...product,
@@ -51,12 +55,20 @@ window.MACAMOR_PEDIDOS = {
 
     let selected = [...(item.opciones_elegidas || [])];
 
-    if (checked) {
-      const limit = Number(item.limite_opciones) || 0;
+    const limit = item.modo_opciones === "hasta_limite"
+      ? Math.min(
+          item.cantidad,
+          Number(item.limite_opciones) || 0,
+          String(item.opciones || "").split("|").filter(Boolean).length
+        )
+      : Number(item.limite_opciones) || 0;
 
+    if (checked) {
       if (limit > 0 && selected.length >= limit) return;
 
-      if (!selected.includes(option)) selected.push(option);
+      if (!selected.includes(option)) {
+        selected.push(option);
+      }
     } else {
       selected = selected.filter(value => value !== option);
     }
