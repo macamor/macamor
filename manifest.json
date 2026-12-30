@@ -1,0 +1,9 @@
+{
+  "name": "MACAMOR Pastelería Artesanal",
+  "short_name": "MACAMOR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf5ef",
+  "theme_color": "#f8eee8",
+  "lang": "es-AR"
+}
