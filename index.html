@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es-AR">
 <head>
@@ -24,6 +25,7 @@
   <meta property="og:title" content="MACAMOR | Pastelería Artesanal">
   <meta property="og:description" content="Un poquito de mí en cada preparación. Pastelería artesanal en Choele Choel.">
   <meta property="og:image" content="multimedia/imagenes/portada.jpg">
+
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -42,15 +44,19 @@
   }
   </script>
 </head>
+
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="MACAMOR, inicio">
         <span class="brand-mark">M</span>
         <span><strong>MACAMOR</strong><small>PASTELERÍA ARTESANAL</small></span>
       </a>
+
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">☰</button>
+
       <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
         <a href="#historia">Mi historia</a>
         <a href="#catalogo">Productos</a>
@@ -58,41 +64,152 @@
         <a href="#voz">Mi voz</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
+
       <a class="button button-small button-outline header-cta" href="#catalogo">Ver delicias</a>
     </div>
   </header>
 
   <main id="contenido">
-<div class="voice-access" aria-label="Opciones de accesibilidad">
-  <strong>¿Preferís escuchar la página?</strong>
-  <button id="voice-read" type="button">▶ Escuchar</button>
-  <button id="voice-pause" type="button">⏸ Pausar</button>
-  <button id="voice-stop" type="button">■ Detener</button>
-  <p id="voice-status" role="status" aria-live="polite">
-    Podés escuchar el contenido de esta página.
-  </p>
-</div>
-    
+
+    <!-- 1. CATÁLOGO DE PRODUCTOS -->
+    <section class="section catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">HECHOS PARA DISFRUTAR</span>
+            <h2>Un antojo, una alegría.</h2>
+          </div>
+          <p>Elegí tus favoritos y armá tu pedido. Cada producto se prepara con dedicación.</p>
+        </div>
+
+        <div id="catalog-status" class="status-message" role="status">Estamos preparando el catálogo…</div>
+        <div id="products-grid" class="products-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. ARMADO DEL PEDIDO Y CÁLCULOS -->
+    <section class="section order-section" id="pedido">
+      <div class="container order-layout">
+
+        <div class="order-intro">
+          <span class="eyebrow">TU MOMENTO DULCE EMPIEZA ACÁ</span>
+          <h2>Armemos tu pedido.</h2>
+          <p>Elegí lo que más te guste, indicá las cantidades y seleccioná cómo querés recibirlo. Te mostraremos el detalle antes de abrir WhatsApp.</p>
+          <div class="order-kindness">♡ Gracias por elegir un emprendimiento local. Cada pedido significa muchísimo para mí.</div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-card-head">
+            <h3>Tu selección</h3>
+            <span id="item-count">0 productos</span>
+          </div>
+
+          <div id="cart-items" class="cart-items">
+            <p class="empty-cart">Todavía no agregaste productos. ¡Elegí alguno del catálogo!</p>
+          </div>
+
+          <div class="delivery-choice">
+            <h4>¿Cómo querés recibir tu pedido?</h4>
+
+            <label class="choice">
+              <input type="radio" name="delivery" value="retiro" checked>
+              <span><strong>Paso a retirar</strong><small>Retiro con coordinación previa.</small></span>
+              <b>Sin costo</b>
+            </label>
+
+            <label class="choice">
+              <input type="radio" name="delivery" value="Choele Choel">
+              <span><strong>Entrega en Choele Choel</strong><small>En domicilio.</small></span>
+              <b id="price-choele">Consultando…</b>
+            </label>
+
+            <label class="choice">
+              <input type="radio" name="delivery" value="Luis Beltrán">
+              <span><strong>Entrega en Luis Beltrán</strong><small>En domicilio.</small></span>
+              <b id="price-beltran">Consultando…</b>
+            </label>
+          </div>
+
+          <div class="totals">
+            <div><span>Productos</span><strong id="subtotal">$ 0</strong></div>
+            <div><span>Entrega</span><strong id="delivery-total">$ 0</strong></div>
+            <div class="grand-total"><span>Total estimado</span><strong id="grand-total">$ 0</strong></div>
+          </div>
+
+          <div class="customer-fields">
+            <label for="customer-name">Tu nombre</label>
+            <input id="customer-name" type="text" autocomplete="name" maxlength="80" placeholder="¿Cómo te llamás?">
+
+            <label for="customer-note">Un detalle para tener en cuenta (opcional)</label>
+            <textarea id="customer-note" rows="2" maxlength="300" placeholder="Por ejemplo: horario preferido o alguna consulta…"></textarea>
+          </div>
+
+          <button id="send-order" class="button button-full" type="button">Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></button>
+
+          <p class="fine-print">El pedido se confirma personalmente por WhatsApp. La disponibilidad y el importe final se coordinan antes de prepararlo.</p>
+          <p id="order-error" class="form-error" role="alert"></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. UBICACIÓN -->
+    <section class="section location-section" id="ubicacion">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ESTAMOS EN EL VALLE MEDIO</span>
+            <h2>Encontranos en Choele Choel.</h2>
+          </div>
+          <p>El retiro se coordina previamente para que tu pedido esté listo y te reciba de la mejor manera.</p>
+        </div>
+
+        <div class="map-wrap">
+          <div id="map" role="application" aria-label="Mapa de ubicación de MACAMOR"></div>
+
+          <div class="map-caption">
+            <span>
+              <strong>MACAMOR Pastelería Artesanal</strong>
+              <small>Calle 111 N° 182 · Choele Choel, Río Negro</small>
+              <small>Retiro con coordinación previa</small>
+            </span>
+
+            <a class="button button-small" href="https://www.google.com/maps?q=-39.2801329,-65.6583138" target="_blank" rel="noopener noreferrer">Abrir Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRESENTACIÓN GENERAL DE MACAMOR -->
     <section class="hero section" id="inicio">
       <div class="container hero-grid">
+
         <div class="hero-copy">
           <span class="eyebrow">HECHO EN CHOELE CHOEL, CON MUCHO AMOR</span>
           <h1>Hecho a mano,<br><em>con todo mi cariño.</em></h1>
           <p class="hero-lead">Pastelería artesanal hecha con dedicación, cariño y esa alegría de compartir algo rico con los demás.</p>
+
           <div class="hero-actions">
             <a class="button" href="#catalogo">Descubrir productos <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#historia">Conocé mi historia</a>
           </div>
-          <div class="hero-note"><span class="sparkle">✳</span><span>Hecho con tiempo, cuidado y cariño.</span></div>
+
+          <div class="hero-note">
+            <span class="sparkle">✳</span>
+            <span>Hecho con tiempo, cuidado y cariño.</span>
+          </div>
         </div>
+
         <div class="hero-art" aria-label="Espacio para fotografía de pastelería artesanal">
           <img src="multimedia/imagenes/portada.jpg" alt="Preparaciones artesanales de MACAMOR" onerror="this.style.display='none';this.parentElement.classList.add('image-placeholder')">
           <div class="hero-sticker">HECHO<br>CON AMOR</div>
           <span class="hero-caption">MACAMOR · desde Choele Choel</span>
         </div>
+
       </div>
     </section>
 
+    <!-- 5. CARACTERÍSTICAS Y CONFIANZA -->
     <section class="trust-strip">
       <div class="container trust-items">
         <div><span class="trust-icon">♡</span><span>Elaboración artesanal</span></div>
@@ -101,121 +218,107 @@
       </div>
     </section>
 
+    <!-- 6. HISTORIA DE VALENTINA -->
     <section class="section story-section" id="historia">
       <div class="container story-grid">
+
         <div class="story-photo">
           <img src="multimedia/imagenes/valentina.jpg" alt="Valentina, creadora de MACAMOR" onerror="this.style.display='none';this.parentElement.classList.add('image-placeholder')">
           <span class="photo-note">Detrás de MACAMOR, estoy yo.</span>
         </div>
+
         <div class="story-copy">
           <span class="eyebrow">HOLA, SOY VALENTINA</span>
           <h2>Un emprendimiento también cuenta una historia.</h2>
+
           <p>Soy Valentina Liendaf, vivo en Choele Choel y MACAMOR es una parte muy especial de mi camino. Llevo adelante este emprendimiento con la misma dedicación con la que acompaño mis estudios docentes.</p>
+
           <p>Admiro profundamente a quienes luchan por sus sueños. Me gusta ir al gym y caminar por la naturaleza, porque disfruto de los desafíos, del movimiento y de ponerle entusiasmo a lo que hago.</p>
+
           <p>Pero cuando preparo algo rico, toda mi atención está ahí. Pongo el 100% de mi compromiso en cada elaboración. Quiero que quien elija mis productos se lleve mucho más que algo dulce: un poquito de quién soy, de mis ganas y de mi manera de hacer las cosas. A veces, cada preparación también lleva un pequeño dibujo hecho a mano: un detalle sencillo y personal que forma parte de mi manera de crear.</p>
+
           <p class="signature">Con cariño, Valentina <span>♡</span></p>
         </div>
+
       </div>
     </section>
 
-    <section class="section catalog-section" id="catalogo">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="eyebrow">HECHOS PARA DISFRUTAR</span><h2>Un antojo, una alegría.</h2></div>
-          <p>Elegí tus favoritos y armá tu pedido. Cada producto se prepara con dedicación.</p>
-        </div>
-        <div id="catalog-status" class="status-message" role="status">Estamos preparando el catálogo…</div>
-        <div id="products-grid" class="products-grid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="section order-section" id="pedido">
-      <div class="container order-layout">
-        <div class="order-intro">
-          <span class="eyebrow">TU MOMENTO DULCE EMPIEZA ACÁ</span>
-          <h2>Armemos tu pedido.</h2>
-          <p>Elegí lo que más te guste, indicá las cantidades y seleccioná cómo querés recibirlo. Te mostraremos el detalle antes de abrir WhatsApp.</p>
-          <div class="order-kindness">♡ Gracias por elegir un emprendimiento local. Cada pedido significa muchísimo para mí.</div>
-        </div>
-        <div class="order-card">
-          <div class="order-card-head"><h3>Tu selección</h3><span id="item-count">0 productos</span></div>
-          <div id="cart-items" class="cart-items"><p class="empty-cart">Todavía no agregaste productos. ¡Elegí alguno del catálogo!</p></div>
-          <div class="delivery-choice">
-            <h4>¿Cómo querés recibir tu pedido?</h4>
-            <label class="choice"><input type="radio" name="delivery" value="retiro" checked><span><strong>Paso a retirar</strong><small>Retiro con coordinación previa.</small></span><b>Sin costo</b></label>
-            <label class="choice"><input type="radio" name="delivery" value="Choele Choel"><span><strong>Entrega en Choele Choel</strong><small>En domicilio.</small></span><b id="price-choele">Consultando…</b></label>
-            <label class="choice"><input type="radio" name="delivery" value="Luis Beltrán"><span><strong>Entrega en Luis Beltrán</strong><small>En domicilio.</small></span><b id="price-beltran">Consultando…</b></label>
-          </div>
-          <div class="totals">
-            <div><span>Productos</span><strong id="subtotal">$ 0</strong></div>
-            <div><span>Entrega</span><strong id="delivery-total">$ 0</strong></div>
-            <div class="grand-total"><span>Total estimado</span><strong id="grand-total">$ 0</strong></div>
-          </div>
-          <div class="customer-fields">
-            <label for="customer-name">Tu nombre</label><input id="customer-name" type="text" autocomplete="name" maxlength="80" placeholder="¿Cómo te llamás?">
-            <label for="customer-note">Un detalle para tener en cuenta (opcional)</label><textarea id="customer-note" rows="2" maxlength="300" placeholder="Por ejemplo: horario preferido o alguna consulta…"></textarea>
-          </div>
-          <button id="send-order" class="button button-full" type="button">Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></button>
-          <p class="fine-print">El pedido se confirma personalmente por WhatsApp. La disponibilidad y el importe final se coordinan antes de prepararlo.</p>
-          <p id="order-error" class="form-error" role="alert"></p>
-        </div>
-      </div>
-    </section>
-
+    <!-- 7. MENSAJE DE VOZ EXISTENTE -->
     <section class="section voice-section" id="voz">
       <div class="container voice-card">
         <div class="voice-icon">♫</div>
+
         <div class="voice-copy">
           <span class="eyebrow">UN MENSAJE MÍO PARA VOS</span>
           <h2>También quiero que conozcas mi voz.</h2>
           <p>Hay cosas que se sienten distinto cuando se cuentan en primera persona. Muy pronto vas a poder escucharme y conocer un poquito más de la historia detrás de MACAMOR.</p>
+
           <audio id="valentina-audio" controls preload="none">
             <source src="multimedia/audios/voz-valentina.mp3" type="audio/mpeg">
             Tu navegador no puede reproducir este audio.
           </audio>
+
           <small class="audio-hint">El audio se habilitará cuando se incorpore el archivo voz-valentina.mp3.</small>
         </div>
       </div>
     </section>
 
+    <!-- 8. APOYO AL EMPRENDIMIENTO -->
     <section class="section support-section" id="apoyar">
       <div class="container support-inner">
-        <div><span class="eyebrow">UN SUEÑO QUE SE SIGUE CONSTRUYENDO</span><h2>Si querés acompañar este camino, gracias.</h2></div>
+
+        <div>
+          <span class="eyebrow">UN SUEÑO QUE SE SIGUE CONSTRUYENDO</span>
+          <h2>Si querés acompañar este camino, gracias.</h2>
+        </div>
+
         <div>
           <p>MACAMOR crece de a poquito, con trabajo, ilusión y mucho compromiso. Si te nace colaborar para ayudarme a seguir aprendiendo y haciendo crecer este emprendimiento, te comparto mis datos de Mercado Pago. Es un aporte completamente voluntario y no hace falta realizar una compra.</p>
+
           <div class="payment-details">
-            <div class="payment-row"><span>Alias</span><strong>amarycreer.23</strong><button class="copy-payment" type="button" data-copy="alias">Copiar alias</button></div>
-            <div class="payment-row"><span>CVU</span><strong>0000003100033122810864</strong><button class="copy-payment" type="button" data-copy="cvu">Copiar CVU</button></div>
-            <div class="payment-holder"><span>A nombre de</span><strong>Valentina Macarena Liendaf</strong></div>
+            <div class="payment-row">
+              <span>Alias</span>
+              <strong>amarycreer.23</strong>
+              <button class="copy-payment" type="button" data-copy="alias">Copiar alias</button>
+            </div>
+
+            <div class="payment-row">
+              <span>CVU</span>
+              <strong>0000003100033122810864</strong>
+              <button class="copy-payment" type="button" data-copy="cvu">Copiar CVU</button>
+            </div>
+
+            <div class="payment-holder">
+              <span>A nombre de</span>
+              <strong>Valentina Macarena Liendaf</strong>
+            </div>
           </div>
+
           <span id="alias-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
           <small class="fine-print">Colaboración voluntaria. No constituye una compra ni otorga un producto o servicio a cambio.</small>
         </div>
+
       </div>
     </section>
 
-    <section class="section location-section" id="ubicacion">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="eyebrow">ESTAMOS EN EL VALLE MEDIO</span><h2>Encontranos en Choele Choel.</h2></div>
-          <p>El retiro se coordina previamente para que tu pedido esté listo y te reciba de la mejor manera.</p>
-        </div>
-        <div class="map-wrap">
-          <div id="map" role="application" aria-label="Mapa de ubicación de MACAMOR"></div>
-          <div class="map-caption"><span><strong>MACAMOR Pastelería Artesanal</strong><small>Calle 111 N° 182 · Choele Choel, Río Negro</small><small>Retiro con coordinación previa</small></span><a class="button button-small" href="https://www.google.com/maps?q=-39.2801329,-65.6583138" target="_blank" rel="noopener noreferrer">Abrir Google Maps ↗</a></div>
-        </div>
-      </div>
-    </section>
   </main>
 
+  <!-- PIE DE PÁGINA: SIN MODIFICACIONES -->
   <footer class="site-footer">
     <div class="container footer-main">
-      <a class="brand brand-footer" href="#inicio"><span class="brand-mark">M</span><span><strong>MACAMOR</strong><small>PASTELERÍA ARTESANAL</small></span></a>
+      <a class="brand brand-footer" href="#inicio">
+        <span class="brand-mark">M</span>
+        <span><strong>MACAMOR</strong><small>PASTELERÍA ARTESANAL</small></span>
+      </a>
+
       <p>Hecho con dedicación en Choele Choel, Río Negro.</p>
+
       <a class="text-link" href="https://wa.me/5492984317217" target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp ↗</a>
     </div>
+
     <div class="container footer-legal">
-      <a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones de compra</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="condiciones.html">Condiciones de compra</a>
       <span>© <span id="year"></span> MACAMOR · Valentina Liendaf</span>
     </div>
   </footer>
@@ -227,6 +330,6 @@
   <script src="js/pedidos.js" defer></script>
   <script src="js/whatsapp.js" defer></script>
   <script src="js/app.js" defer></script>
-  <script src="js/voz.js" defer></script>
+
 </body>
 </html>
