@@ -28,9 +28,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     "Llevo adelante este emprendimiento con la misma dedicación con la que acompaño mis estudios docentes.",
 
-    "Admiro profundamente a quienes luchan por sus sueños. Me gusta ir al gimnasio y caminar por la naturaleza, porque disfruto de los desafíos, del movimiento y de ponerle entusiasmo a lo que hago.",
+    "Admiro profundamente a quienes luchan por sus sueños. Me gusta ir al gimnasio y caminar por la naturaleza, porque disfruto de los desafíos y de ponerle entusiasmo a lo que hago.",
 
-    "Pero cuando preparo algo rico, toda mi atención está ahí. Pongo el cien por ciento de mi compromiso en cada elaboración. Quiero que quien elija mis productos se lleve mucho más que algo dulce: un poquito de quién soy, de mis ganas y de mi manera de hacer las cosas.",
+    "Pero cuando preparo algo rico, toda mi atención está ahí. Pongo el cien por ciento de mi compromiso en cada elaboración.",
+    
+    "Quiero que quien elija mis productos se lleve mucho más que algo dulce: un poquito de quién soy, de mis ganas y de mi manera de hacer las cosas.",
 
     "A veces, cada preparación también lleva un pequeño dibujo hecho a mano: un detalle sencillo y personal que forma parte de mi manera de crear.",
 
