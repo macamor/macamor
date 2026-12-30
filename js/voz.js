@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sentences.forEach(sentence => {
       if (!sentence.trim()) return;
 
-      if ((block + " " + sentence).length > 650 && block) {
+      if ((block + " " + sentence).length > 350 && block) {
         blocks.push(block.trim());
         block = sentence;
       } else {
@@ -83,7 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (block.trim()) blocks.push(block.trim());
+    if (block.trim()) {
+      blocks.push(block.trim());
+    }
 
     return blocks;
   }
@@ -115,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
       current++;
 
       if (!stopped && !paused) {
-        timer = setTimeout(speakNext, 100);
+        timer = setTimeout(speakNext, 250);
       }
     };
 
