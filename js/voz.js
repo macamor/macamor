@@ -8,6 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!("speechSynthesis" in window)) {
     status.textContent = "Tu navegador no admite la lectura automática.";
     readButton.disabled = true;
+    pauseButton.disabled = true;
+    stopButton.disabled = true;
     return;
   }
 
@@ -18,6 +20,43 @@ document.addEventListener("DOMContentLoaded", () => {
   let paused = false;
   let stopped = false;
   let timer = null;
+
+  const presentation = [
+    {
+      title: "Presentación de Valentina y MACAMOR",
+      text: `Hola, soy Valentina. Un emprendimiento también cuenta una historia.
+
+      Soy Valentina Liendaf, vivo en Choele Choel y MACAMOR es una parte muy especial de mi camino. Llevo adelante este emprendimiento con la misma dedicación con la que acompaño mis estudios docentes.
+
+      Admiro profundamente a quienes luchan por sus sueños. Me gusta ir al gimnasio y caminar por la naturaleza, porque disfruto de los desafíos, del movimiento y de ponerle entusiasmo a lo que hago.
+
+      Pero cuando preparo algo rico, toda mi atención está ahí. Pongo el cien por ciento de mi compromiso en cada elaboración. Quiero que quien elija mis productos se lleve mucho más que algo dulce: un poquito de quién soy, de mis ganas y de mi manera de hacer las cosas.
+
+      A veces, cada preparación también lleva un pequeño dibujo hecho a mano: un detalle sencillo y personal que forma parte de mi manera de crear.
+
+      Con cariño, Valentina.`
+    },
+    {
+      title: "Presentación de los productos",
+      text: `En MACAMOR vas a encontrar budines, pan dulce, sándwiches de miga, torres de fiambre y combos.
+
+      Todos nuestros productos están elaborados artesanalmente, con dedicación y cuidado en cada detalle.
+
+      Podés recorrer el catálogo, conocer las opciones disponibles y elegir lo que quieras comprar.`
+    },
+    {
+      title: "Cómo hacer un pedido",
+      text: `Para hacer tu pedido, elegí los productos que te interesan e indicá las cantidades que querés.
+
+      Algunos productos tienen opciones de sabores o variedades para seleccionar. La página te va a indicar cómo elegirlas.
+
+      Cuando termines, vas a poder revisar tu pedido y conocer el importe estimado.
+
+      Después, elegí si preferís retirar tu pedido con coordinación previa o recibirlo en tu domicilio, en Choele Choel o Luis Beltrán.
+
+      Por último, completá tu nombre y enviá el pedido por WhatsApp. Valentina se pondrá en contacto con vos para confirmar los detalles.`
+    }
+  ];
 
   function selectVoice() {
     const voices = synth.getVoices();
@@ -32,39 +71,38 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function prepareText() {
-    const copy = document.getElementById("contenido").cloneNode(true);
+    fragments = [];
 
-    copy.querySelector(".voice-access")?.remove();
-    copy.querySelectorAll("script, style, audio, button").forEach(el => el.remove());
+    presentation.forEach(section => {
+      const sentences = section.text
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(/(?<=[.!?])\s+/);
 
-    const text = copy.innerText.replace(/\s+/g, " ").trim();
+      let block = "";
 
-    // Bloques más largos para reducir interrupciones.
-    const sentences = text.split(/(?<=[.!?])\s+/);
-    const blocks = [];
-    let block = "";
+      sentences.forEach(sentence => {
+        if (!sentence.trim()) return;
 
-    sentences.forEach(sentence => {
-      if (!sentence.trim()) return;
+        if ((block + " " + sentence).length > 650 && block) {
+          fragments.push(block.trim());
+          block = sentence;
+        } else {
+          block += (block ? " " : "") + sentence;
+        }
+      });
 
-      if ((block + " " + sentence).length > 650 && block) {
-        blocks.push(block.trim());
-        block = sentence;
-      } else {
-        block += (block ? " " : "") + sentence;
+      if (block.trim()) {
+        fragments.push(block.trim());
       }
     });
-
-    if (block.trim()) blocks.push(block.trim());
-
-    return blocks;
   }
 
   function speakNext() {
     if (stopped || paused) return;
 
     if (current >= fragments.length) {
-      status.textContent = "Terminó la lectura.";
+      status.textContent = "Terminó la presentación de MACAMOR.";
       readButton.disabled = false;
       return;
     }
@@ -86,8 +124,13 @@ document.addEventListener("DOMContentLoaded", () => {
     speech.onend = () => {
       current++;
 
+      if (current === 1) {
+        status.textContent = "Presentación de Valentina...";
+      }
+
       if (!stopped && !paused) {
-        timer = setTimeout(speakNext, 100);
+        const pause = current === 1 || current === 2 ? 700 : 100;
+        timer = setTimeout(speakNext, pause);
       }
     };
 
@@ -105,13 +148,14 @@ document.addEventListener("DOMContentLoaded", () => {
     clearTimeout(timer);
     synth.cancel();
 
-    fragments = prepareText();
+    prepareText();
+
     current = 0;
     paused = false;
     stopped = false;
 
     readButton.disabled = true;
-    status.textContent = "Iniciando lectura…";
+    status.textContent = "Iniciando presentación de MACAMOR...";
 
     speakNext();
   });
@@ -121,21 +165,23 @@ document.addEventListener("DOMContentLoaded", () => {
       paused = true;
       synth.pause();
       clearTimeout(timer);
-      status.textContent = "Lectura pausada.";
+      status.textContent = "Presentación pausada.";
     } else if (synth.paused) {
       paused = false;
       synth.resume();
-      status.textContent = "Continuando la lectura.";
+      status.textContent = "Continuando la presentación.";
     }
   });
 
   stopButton.addEventListener("click", () => {
     stopped = true;
     paused = false;
+
     clearTimeout(timer);
     synth.cancel();
+
     current = 0;
     readButton.disabled = false;
-    status.textContent = "Lectura detenida.";
+    status.textContent = "Presentación detenida.";
   });
 });
