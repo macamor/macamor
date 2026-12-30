@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let paused = false;
   let stopped = false;
   let timer = null;
+  let sessionStarted = false;
 
   const paragraphs = [
     "Hola, soy Valentina. Un emprendimiento también cuenta una historia.",
@@ -31,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "Admiro profundamente a quienes luchan por sus sueños. Me gusta ir al gimnasio y caminar por la naturaleza, porque disfruto de los desafíos y de ponerle entusiasmo a lo que hago.",
 
     "Pero cuando preparo algo rico, toda mi atención está ahí. Pongo el cien por ciento de mi compromiso en cada elaboración.",
-    
+
     "Quiero que quien elija mis productos se lleve mucho más que algo dulce: un poquito de quién soy, de mis ganas y de mi manera de hacer las cosas.",
 
     "A veces, cada preparación también lleva un pequeño dibujo hecho a mano: un detalle sencillo y personal que forma parte de mi manera de crear.",
@@ -71,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (stopped || paused) return;
 
     if (current >= fragments.length) {
+      sessionStarted = false;
       status.textContent = "Terminó la presentación de MACAMOR.";
       readButton.disabled = false;
       return;
@@ -94,7 +96,10 @@ document.addEventListener("DOMContentLoaded", () => {
       current++;
 
       if (!stopped && !paused) {
-        timer = setTimeout(speakNext, 100);
+        timer = setTimeout(() => {
+          timer = null;
+          speakNext();
+        }, 100);
       }
     };
 
@@ -102,20 +107,49 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!stopped && event.error !== "canceled" && event.error !== "interrupted") {
         status.textContent = "Hubo un problema con la lectura.";
         readButton.disabled = false;
+        sessionStarted = false;
       }
     };
 
     synth.speak(speech);
   }
 
+  function recoverReading() {
+    if (
+      !sessionStarted ||
+      stopped ||
+      paused ||
+      document.visibilityState !== "visible"
+    ) {
+      return;
+    }
+
+    setTimeout(() => {
+      if (
+        sessionStarted &&
+        !stopped &&
+        !paused &&
+        document.visibilityState === "visible" &&
+        !synth.speaking &&
+        !synth.pending &&
+        timer === null
+      ) {
+        synth.cancel();
+        speakNext();
+      }
+    }, 500);
+  }
+
   readButton.addEventListener("click", () => {
     clearTimeout(timer);
+    timer = null;
     synth.cancel();
 
     fragments = [...paragraphs];
     current = 0;
     paused = false;
     stopped = false;
+    sessionStarted = true;
 
     readButton.disabled = true;
     status.textContent = "Iniciando presentación de MACAMOR...";
@@ -128,6 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       paused = true;
       synth.pause();
       clearTimeout(timer);
+      timer = null;
       status.textContent = "Presentación pausada.";
     } else if (synth.paused) {
       paused = false;
@@ -139,12 +174,23 @@ document.addEventListener("DOMContentLoaded", () => {
   stopButton.addEventListener("click", () => {
     stopped = true;
     paused = false;
+    sessionStarted = false;
 
     clearTimeout(timer);
+    timer = null;
     synth.cancel();
 
     current = 0;
     readButton.disabled = false;
     status.textContent = "Presentación detenida.";
   });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      recoverReading();
+    }
+  });
+
+  window.addEventListener("pageshow", recoverReading);
+  window.addEventListener("focus", recoverReading);
 });
