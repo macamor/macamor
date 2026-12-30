@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
 
@@ -59,15 +60,22 @@
       `;
     }
 
-    if (p.modo_opciones === "fijo") {
-      const limit = Number(p.limite_opciones) || 0;
+    if (p.modo_opciones === "hasta_limite") {
+      const limit = Math.min(
+        item.cantidad,
+        Number(p.limite_opciones) || 0,
+        options.length
+      );
+
+      const selected = item.opciones_elegidas || [];
 
       return `
         <div class="product-options">
           <strong>Elegí hasta ${limit} variedades:</strong>
 
           ${options.map(option => {
-            const checked = (item.opciones_elegidas || []).includes(option);
+            const checked = selected.includes(option);
+            const disabled = !checked && selected.length >= limit;
 
             return `
               <label class="option-checkbox">
@@ -76,6 +84,7 @@
                   data-fixed-code="${escapeHTML(p.codigo)}"
                   data-fixed-option="${escapeHTML(option)}"
                   ${checked ? "checked" : ""}
+                  ${disabled ? "disabled" : ""}
                 >
                 ${escapeHTML(option)}
               </label>
@@ -83,7 +92,7 @@
           }).join("")}
 
           <small>
-            Seleccionadas: ${(item.opciones_elegidas || []).length} de ${limit}
+            Seleccionadas: ${selected.length} de ${limit}
           </small>
         </div>
       `;
@@ -101,7 +110,6 @@
 
       return `
         <article class="product-card">
-
           <div class="product-image">
             <img
               loading="lazy"
@@ -112,19 +120,15 @@
           </div>
 
           <div class="product-content">
-
             <h3>${escapeHTML(p.nombre)}</h3>
-
             <p>${escapeHTML(
               p.detalle || "Una preparación artesanal hecha con dedicación."
             )}</p>
 
             <div class="product-bottom">
-
               <strong class="product-price">${money(p.precio)}</strong>
 
               <div class="quantity-control">
-
                 <button
                   type="button"
                   data-action="minus"
@@ -140,12 +144,10 @@
                   data-code="${escapeHTML(p.codigo)}"
                   aria-label="Agregar una unidad de ${escapeHTML(p.nombre)}"
                 >+</button>
-
               </div>
             </div>
 
             ${renderOptionControls(p, item)}
-
           </div>
         </article>
       `;
@@ -164,35 +166,26 @@
 
     $("cart-items").innerHTML = items.length
       ? items.map(p => {
-
           let details = "";
 
           if (p.modo_opciones === "por_unidad") {
             details = (p.selecciones || [])
               .map((option, index) =>
                 `Unidad ${index + 1}: ${option || "Sin seleccionar"}`
-              )
-              .join(" · ");
+              ).join(" · ");
           }
 
-          if (p.modo_opciones === "fijo") {
+          if (p.modo_opciones === "hasta_limite") {
             details = (p.opciones_elegidas || []).join(", ") ||
               "Sin variedades seleccionadas";
           }
 
           return `
             <div class="cart-row">
-
               <span>
                 ${escapeHTML(p.nombre)}
-
-                <small>
-                  ${p.cantidad} × ${money(p.precio)}
-                </small>
-
-                ${details ? `
-                  <small>${escapeHTML(details)}</small>
-                ` : ""}
+                <small>${p.cantidad} × ${money(p.precio)}</small>
+                ${details ? `<small>${escapeHTML(details)}</small>` : ""}
               </span>
 
               <strong>${money(p.cantidad * p.precio)}</strong>
@@ -203,7 +196,6 @@
                 data-remove="${escapeHTML(p.codigo)}"
                 aria-label="Quitar ${escapeHTML(p.nombre)}"
               >×</button>
-
             </div>
           `;
         }).join("")
@@ -257,31 +249,36 @@
     }
 
     const lines = items.map(p => {
-
-      if (p.modo_opciones === "por_unidad") {
-        if (
+      if (
+        p.modo_opciones === "por_unidad" &&
+        (
           !p.selecciones ||
           p.selecciones.length !== p.cantidad ||
           p.selecciones.some(option => !option)
-        ) {
-          throw new Error(
-            `Tenés que seleccionar el sabor de cada unidad de ${p.nombre}.`
-          );
-        }
+        )
+      ) {
+        throw new Error(
+          `Tenés que seleccionar el sabor de cada unidad de ${p.nombre}.`
+        );
       }
 
-      if (p.modo_opciones === "fijo") {
+      if (p.modo_opciones === "hasta_limite") {
         const selected = p.opciones_elegidas || [];
+        const limit = Math.min(
+          p.cantidad,
+          Number(p.limite_opciones) || 0,
+          getOptions(p).length
+        );
 
         if (!selected.length) {
           throw new Error(
-            `Tenés que seleccionar las variedades de ${p.nombre}.`
+            `Tenés que seleccionar al menos una variedad para ${p.nombre}.`
           );
         }
 
-        if (selected.length > Number(p.limite_opciones)) {
+        if (selected.length > limit) {
           throw new Error(
-            `Elegiste demasiadas variedades para ${p.nombre}.`
+            `Podés elegir hasta ${limit} variedades para ${p.nombre}.`
           );
         }
       }
@@ -296,7 +293,7 @@
           ).join("; ");
       }
 
-      if (p.modo_opciones === "fijo") {
+      if (p.modo_opciones === "hasta_limite") {
         line += "\n  Variedades: " +
           p.opciones_elegidas.join(", ");
       }
@@ -366,11 +363,7 @@ ${$("customer-note").value.trim()
 
     $("menu-toggle").addEventListener("click", () => {
       const open = $("main-nav").classList.toggle("open");
-
-      $("menu-toggle").setAttribute(
-        "aria-expanded",
-        String(open)
-      );
+      $("menu-toggle").setAttribute("aria-expanded", String(open));
     });
 
     $("main-nav").addEventListener("click", e => {
@@ -400,7 +393,6 @@ ${$("customer-note").value.trim()
     });
 
     $("products-grid").addEventListener("change", e => {
-
       const select = e.target.closest("[data-selection-code]");
 
       if (select) {
@@ -422,18 +414,6 @@ ${$("customer-note").value.trim()
 
         if (!item) return;
 
-        const limit = Number(item.limite_opciones) || 0;
-
-        if (
-          checkbox.checked &&
-          limit > 0 &&
-          item.opciones_elegidas.length >= limit
-        ) {
-          checkbox.checked = false;
-          alert(`Podés seleccionar hasta ${limit} variedades.`);
-          return;
-        }
-
         window.MACAMOR_PEDIDOS.toggleOption(
           code,
           checkbox.dataset.fixedOption,
@@ -450,7 +430,6 @@ ${$("customer-note").value.trim()
       if (!btn) return;
 
       window.MACAMOR_PEDIDOS.remove(btn.dataset.remove);
-
       renderProducts();
       renderCart();
     });
@@ -470,22 +449,18 @@ ${$("customer-note").value.trim()
 
     document.querySelectorAll("[data-copy]").forEach(button => {
       button.addEventListener("click", async () => {
-
         const value = button.dataset.copy === "cvu"
           ? "0000003100033122810864"
           : "amarycreer.23";
 
-        const label = button.dataset.copy === "cvu"
-          ? "CVU"
-          : "Alias";
+        const label = button.dataset.copy === "cvu" ? "CVU" : "Alias";
 
         try {
           await navigator.clipboard.writeText(value);
           $("alias-feedback").textContent =
             label + " copiado correctamente.";
         } catch {
-          $("alias-feedback").textContent =
-            label + ": " + value;
+          $("alias-feedback").textContent = label + ": " + value;
         }
       });
     });
@@ -499,17 +474,11 @@ ${$("customer-note").value.trim()
       delivery = data.delivery;
 
       $("price-choele").textContent = money(
-        window.MACAMOR_CALCULOS.deliveryCost(
-          "Choele Choel",
-          delivery
-        ) ?? 0
+        window.MACAMOR_CALCULOS.deliveryCost("Choele Choel", delivery) ?? 0
       );
 
       $("price-beltran").textContent = money(
-        window.MACAMOR_CALCULOS.deliveryCost(
-          "Luis Beltrán",
-          delivery
-        ) ?? 0
+        window.MACAMOR_CALCULOS.deliveryCost("Luis Beltrán", delivery) ?? 0
       );
 
       renderProducts();
@@ -517,14 +486,11 @@ ${$("customer-note").value.trim()
 
     } catch (error) {
       $("catalog-status").textContent =
-        error.message +
-        " El catálogo estará disponible cuando se configure la conexión.";
+        error.message + " El catálogo estará disponible cuando se configure la conexión.";
 
       $("products-grid").innerHTML = "";
-
       $("price-choele").textContent = "A confirmar";
       $("price-beltran").textContent = "A confirmar";
-
       delivery = [];
     }
   }
