@@ -28,6 +28,15 @@
 .copy-payment:hover{background:white;color:var(--pink)}
 .payment-holder{display:flex;flex-direction:column;gap:3px;padding-top:12px}
 @media(max-width:700px){.payment-row{grid-template-columns:46px 1fr}.payment-row strong{font-size:12px}.copy-payment{grid-column:2;justify-self:start}}
+/* Panel translúcido para mejorar la lectura del hero */
+.hero-copy {
+  background: rgba(255, 248, 244, 0.88);
+  padding: 2.5rem;
+  border-radius: 18px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
 /* Accesibilidad por voz */
 .voice-access {
   max-width: 1100px;
