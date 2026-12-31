@@ -28,18 +28,7 @@
 .copy-payment:hover{background:white;color:var(--pink)}
 .payment-holder{display:flex;flex-direction:column;gap:3px;padding-top:12px}
 @media(max-width:700px){.payment-row{grid-template-columns:46px 1fr}.payment-row strong{font-size:12px}.copy-payment{grid-column:2;justify-self:start}}
-/* Fondo translúcido ajustado al texto */
-.hero-copy h1,
-.hero-copy .eyebrow,
-.hero-copy .hero-lead {
-  background: rgba(255, 248, 244, 0.10);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding: 0.04em 0.10em;
-  border-radius: 3px;
-  width: fit-content;
-  display: inline;
-}
+
 
 /* Accesibilidad por voz */
 .voice-access {
