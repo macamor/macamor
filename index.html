@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="MACAMOR | Pastelería Artesanal">
   <meta property="og:description" content="Un poquito de mí en cada preparación. Pastelería artesanal en Choele Choel.">
-  <meta property="og:image" content="multimedia/imagenes/portada.jpg">
+  <meta property="og:image" content="multimedia/imagenes/hero.jpg">
 
   <script type="application/ld+json">
   {
@@ -50,6 +50,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="MACAMOR, inicio">
+        <span class="brand-mark">M</span>
         <span><strong>MACAMOR</strong><small>PASTELERÍA ARTESANAL</small></span>
       </a>
 
@@ -63,59 +64,56 @@
         <a href="#ubicacion">Ubicación</a>
       </nav>
 
-      <a class="button button-small button-outline header-cta" href="#pedido">Armá tu pedido</a>
+      <a class="button button-small button-outline header-cta" href="#catalogo">Ver delicias</a>
     </div>
   </header>
 
   <main id="contenido">
 
-    <!-- HERO PRINCIPAL: imagen provisoria de Pexels, reemplazable por una foto propia -->
-<section class="hero section" id="inicio">
-      <div class="container hero-grid">
-
-        <div class="hero-copy">
-          <span class="eyebrow">HECHO EN CHOELE CHOEL, CON MUCHO AMOR</span>
-          <h1>Hecho a mano,<br><em>con todo mi cariño.</em></h1>
-          <p class="hero-lead">Pastelería artesanal hecha con dedicación, cariño y esa alegría de compartir algo rico con los demás.</p>
+    <!-- 4. PRESENTACIÓN GENERAL DE MACAMOR -->
+    <section class="hero section" id="inicio" aria-label="Presentación de MACAMOR" style="position:relative; display:flex; align-items:center; min-height:clamp(440px, 58vw, 680px); padding:clamp(56px, 9vw, 110px) 0; color:#fff; background-image:linear-gradient(90deg, rgba(35,18,14,.76) 0%, rgba(35,18,14,.48) 48%, rgba(35,18,14,.12) 100%), url('multimedia/imagenes/hero.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat;">
+      <div class="container" style="width:100%;">
+        <div class="hero-copy" style="max-width:650px;">
+          <span class="eyebrow" style="color:#fff;">HECHO EN CHOELE CHOEL, CON MUCHO AMOR</span>
+          <h1 style="color:#fff;">Hecho a mano,<br><em>con todo mi cariño.</em></h1>
+          <p class="hero-lead" style="color:#fff;">Pastelería artesanal hecha con dedicación, cariño y esa alegría de compartir algo rico con los demás.</p>
 
           <div class="hero-actions">
-            <a class="button" href="#pedido">Armá tu pedido <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#historia">Conocé mi historia</a>
+            <a class="button" href="#catalogo">Hace tu pedido! <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#historia" style="color:#fff;">Conocé mi historia</a>
           </div>
 
-          <div class="hero-note">
+          <div class="hero-note" style="color:#fff;">
             <span class="sparkle">✳</span>
             <span>Hecho con tiempo, cuidado y cariño.</span>
           </div>
         </div>
-
-        <div class="hero-art" aria-label="Fotografía provisoria de pastelería artesanal">
-          <img src="https://images.pexels.com/photos/11421723/pexels-photo-11421723.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="Pastelería artesanal y preparaciones dulces, fotografía provisoria de Pexels" onerror="this.style.display='none';this.parentElement.classList.add('image-placeholder')">
-          <div class="hero-sticker">HECHO<br>CON AMOR</div>
-          <span class="hero-caption">MACAMOR · desde Choele Choel</span>
-        </div>
-
       </div>
     </section>
 
-    <!-- CATÁLOGO Y ARMADO DEL PEDIDO EN UN MISMO RECORRIDO -->
-<section class="section catalog-section" id="catalogo">
+    <!-- 1. CATÁLOGO DE PRODUCTOS -->
+    <section class="section catalog-section" id="catalogo">
       <div class="container">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">PASTELERÍA ARTESANAL · HECHA CON AMOR</span>
-            <h2>Elegí algo rico, preparado con amor.</h2>
+            <span class="eyebrow">HECHOS PARA DISFRUTAR</span>
+            <h2>Un antojo, una alegría.</h2>
           </div>
-          <p>Conocé las preparaciones de MACAMOR, elegí tus favoritas y armá tu pedido.</p>
+          <p>Elegí tus favoritos y armá tu pedido. Cada producto se prepara con dedicación.</p>
         </div>
 
         <div id="catalog-status" class="status-message" role="status">Estamos preparando el catálogo…</div>
         <div id="products-grid" class="products-grid" aria-live="polite"></div>
       </div>
-    <div class="order-section" id="pedido">
-        <div class="container order-layout">
+    </section>
+
+    <!-- 2. ARMADO DEL PEDIDO Y CÁLCULOS -->
+    <section class="section order-section" id="pedido">
+      <div class="container order-layout">
 
         <div class="order-intro">
+          <span class="eyebrow">TU MOMENTO DULCE EMPIEZA ACÁ</span>
+          <h2>Armemos tu pedido.</h2>
           <p>Elegí lo que más te guste, indicá las cantidades y seleccioná cómo querés recibirlo. Te mostraremos el detalle antes de abrir WhatsApp.</p>
           <div class="order-kindness">♡ Gracias por elegir un emprendimiento local. Cada pedido significa muchísimo para mí.</div>
         </div>
@@ -170,12 +168,13 @@
 
           <p class="fine-print">El pedido se confirma personalmente por WhatsApp. La disponibilidad y el importe final se coordinan antes de prepararlo.</p>
           <p id="order-error" class="form-error" role="alert"></p>
-        </div></div>
+        </div>
+
       </div>
     </section>
 
-    <!-- UBICACIÓN -->
-<section class="section location-section" id="ubicacion">
+    <!-- 3. UBICACIÓN -->
+    <section class="section location-section" id="ubicacion">
       <div class="container">
         <div class="section-heading">
           <div>
@@ -201,7 +200,8 @@
       </div>
     </section>
 
-<section class="trust-strip">
+    <!-- 5. CARACTERÍSTICAS Y CONFIANZA -->
+    <section class="trust-strip">
       <div class="container trust-items">
         <div><span class="trust-icon">♡</span><span>Elaboración artesanal</span></div>
         <div><span class="trust-icon">✳</span><span>Atención en cada detalle</span></div>
@@ -291,12 +291,14 @@
 
       </div>
     </section>
+
   </main>
 
   <!-- PIE DE PÁGINA: SIN MODIFICACIONES -->
   <footer class="site-footer">
     <div class="container footer-main">
       <a class="brand brand-footer" href="#inicio">
+        <span class="brand-mark">M</span>
         <span><strong>MACAMOR</strong><small>PASTELERÍA ARTESANAL</small></span>
       </a>
 
